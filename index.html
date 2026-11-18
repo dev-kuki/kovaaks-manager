@@ -316,7 +316,7 @@
               <ol>
                 <li>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> and create a free account</li>
                 <li>Create a new project, pick a name and region</li>
-                <li>Go to <strong>Project Settings → API</strong> and copy your Project URL and anon key</li>
+                <li>Go to <strong>Project Settings → API</strong> and copy your Project URL and your publishable key (<code>sb_publishable_…</code>; older projects may need to click Create new API keys first)</li>
                 <li>Open <strong>SQL Editor</strong> and run the table setup queries</li>
                 <li>Paste your URL and key below and hit Save</li>
               </ol>
@@ -404,8 +404,8 @@ create table if not exists resources (
             <input type="text" id="sb-url" placeholder="https://xxxxxxxxxx.supabase.co" class="mono" />
           </div>
           <div class="field">
-            <label for="sb-key">Anon key</label>
-            <input type="text" id="sb-key" placeholder="eyJhbGci…" class="mono" />
+            <label for="sb-key">Publishable key</label>
+            <input type="text" id="sb-key" placeholder="sb_publishable_…" class="mono" />
           </div>
           <div class="form-footer">
             <button class="btn-primary large" id="btn-save-settings">Save & Connect</button>
