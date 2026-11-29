@@ -40,7 +40,7 @@ const Resources = (() => {
   const getCollapsed = () => { try { return new Set(JSON.parse(sessionStorage.getItem("res-collapsed") || "[]")) } catch { return new Set() } }
   const EXT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
   const CHEV = `<svg class="res-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 6 15 12 9 18"/></svg>`
-  const msg = (glyph, p, span, extra = "") => `<div class="empty-state"><div class="empty-glyph">${glyph}</div><p>${p}</p><span>${span}</span>${extra}</div>`
+  const msg = (glyph, p, span, extra = "") => `<div class="empty-state"><div class="empty-glyph" data-g="${glyph}"></div><p>${p}</p><span>${span}</span>${extra}</div>`
 
   function groups() {
     const q = query.trim().toLowerCase()
@@ -55,7 +55,7 @@ const Resources = (() => {
       ? `<a class="res-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}${EXT}</a>`
       : `<span class="res-link nolink" title="No link yet - hit edit to add one">${esc(r.title)}</span>`
     return `<div class="res-row${r.featured ? " featured" : ""}" style="--i:${Math.min(i, 24)}">
-      <div class="res-title">${r.featured ? `<span class="res-star" title="Featured">★</span>` : ""}${link}</div>
+      <div class="res-title">${r.featured ? `<span class="res-star" title="Featured"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>` : ""}${link}</div>
       <div class="res-desc">${esc(r.description)}</div>
       <div class="res-auth">${r.authors ? `<span class="res-chip">${esc(r.authors)}</span>` : ""}</div>
       <div class="res-actions"><button class="btn-edit" data-res-edit="${r.id}" title="Edit">${UI.ICON_EDIT}</button><button class="btn-icon" data-res-del="${r.id}" title="Delete">${UI.ICON_TRASH}</button></div>
@@ -65,12 +65,12 @@ const Resources = (() => {
   function render() {
     const box = $("resources-container"); if (!box) return
     $("resource-count").textContent = items.length
-    if (!DB.ready()) { box.innerHTML = msg("⚿", "Not connected", "Connect your database in Settings to use Resources."); return }
-    if (state === "loading") { box.innerHTML = msg("…", "Loading resources", ""); return }
-    if (state === "error") { box.innerHTML = msg("!", "Couldn't load resources", `Run the <code>resources</code> SQL from Settings once. <br>${esc(errMsg)}`); return }
-    if (!items.length) { box.innerHTML = msg("▤", "No resources yet", "Add guides, routines and benchmarks with their links, grouped into sections.", `<button class="btn-primary" id="btn-seed-resources" style="margin-top:14px">Import starter list (${SEED.reduce((n, s) => n + s[1].length, 0)})</button>`); return }
+    if (!DB.ready()) { box.innerHTML = msg("lock", "Not connected", "Connect your database in Settings to use Resources."); return }
+    if (state === "loading") { box.innerHTML = msg("load", "Loading resources", ""); return }
+    if (state === "error") { box.innerHTML = msg("warn", "Couldn't load resources", `Run the <code>resources</code> SQL from Settings once. <br>${esc(errMsg)}`); return }
+    if (!items.length) { box.innerHTML = msg("book", "No resources yet", "Add guides, routines and benchmarks with their links, grouped into sections.", `<button class="btn-primary" id="btn-seed-resources" style="margin-top:14px">Import starter list (${SEED.reduce((n, s) => n + s[1].length, 0)})</button>`); return }
     const gs = groups(), collapsed = getCollapsed()
-    if (!gs.length) { box.innerHTML = msg("◻", `No results for "${esc(query)}"`, ""); return }
+    if (!gs.length) { box.innerHTML = msg("none", `No results for "${esc(query)}"`, ""); return }
     let i = 0
     box.innerHTML = gs.map(g => `<section class="res-section${collapsed.has(g.name) ? " collapsed" : ""}" data-sec="${esc(g.name)}">
       <button class="res-sec-head" type="button" data-res-toggle>${CHEV}<h2>${esc(g.name)}</h2><span class="res-sec-count">${g.rows.length}</span></button>
