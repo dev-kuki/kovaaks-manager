@@ -2,50 +2,61 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aim Resources</title>
+  <meta name="description" content="A personal library for KovaaK's playlists, scenarios, routines and sensitivity. Not affiliated with KovaaK's or Aimbeast." />
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffcf4a' stroke-width='2.4'/%3E%3Cpath d='M16 3v7M16 22v7M3 16h7M22 16h7' stroke='%23ffcf4a' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ffcf4a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/aim.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400..700&family=Martian+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-warp" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="4" result="n" />
+      <feGaussianBlur in="n" stdDeviation="3" result="s" />
+      <feDisplacementMap id="lg-warp-map" in="SourceGraphic" in2="s" scale="27" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
   <div id="app">
 
     <header id="topnav">
       <div class="topnav-row">
         <div class="logo">
-          <div class="logo-icon">A</div>
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>
           <div class="logo-text">
-            <span class="logo-main">Aim</span>
-            <span class="logo-sub">Resources</span>
+            <span class="logo-main">Aim Resources</span>
+            <span class="logo-sub">KovaaK's library</span>
           </div>
         </div>
 
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
           <button class="nav-btn" data-view="resources">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8.5 12.5h7M8.5 16.5h5"/></svg>
             <span>Resources</span>
           </button>
           <button class="nav-btn active" data-view="playlists">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h11M3 11h7M3 16h5"/><path d="M14 12l7 4.5-7 4.5z"/></svg>
             <span>Playlists</span>
           </button>
           <button class="nav-btn" data-view="scenarios">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4.5M12 17.5V22M2 12h4.5M17.5 12H22"/></svg>
             <span>Scenarios</span>
           </button>
           <button class="nav-btn" data-view="settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M20 12h2M2 12h2M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h9M17 7h4M3 17h4M12 17h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>
             <span>Settings</span>
           </button>
         </nav>
 
-        <div class="conn-pill" id="conn-pill">
-          <span class="conn-dot" id="conn-dot"></span>
-          <span id="conn-label">not connected</span>
+        <div class="rail-foot">
+          <div class="conn-pill" id="conn-pill">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span id="conn-label">not connected</span>
+          </div>
+          <div class="rail-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
         </div>
       </div>
     </header>
@@ -68,7 +79,7 @@
             </div>
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="search-input" placeholder="search…" />
+              <input type="text" id="search-input" placeholder="Search" />
             </div>
             <button class="btn-primary" id="btn-add-playlist">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -83,7 +94,7 @@
         <div class="playlists-layout">
           <div id="folders-container">
             <div class="empty-state" id="empty-playlists">
-              <div class="empty-glyph">⬡</div>
+              <div class="empty-glyph" data-g="list"></div>
               <p>No playlists yet</p>
               <span>Upload a playlist and assign it to a folder</span>
             </div>
@@ -114,7 +125,7 @@
           <div class="topbar-right">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="scenario-search" placeholder="search…" />
+              <input type="text" id="scenario-search" placeholder="Search" />
             </div>
             <button class="btn-primary" id="btn-add-scenario">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -128,7 +139,7 @@
         </div>
         <div id="scenarios-container">
           <div class="empty-state" id="empty-scenarios">
-            <div class="empty-glyph">◎</div>
+            <div class="empty-glyph" data-g="target"></div>
             <p>No scenarios yet</p>
             <span>Add scenarios with their share codes to launch them directly, and drop them into folders like your playlists</span>
           </div>
@@ -142,7 +153,7 @@
           <div class="topbar-right">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="resource-search" placeholder="search…" />
+              <input type="text" id="resource-search" placeholder="Search" />
             </div>
             <button class="btn-primary" id="btn-add-resource">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -177,7 +188,7 @@
             </div>
             <div id="routine-queue">
               <div class="empty-state" id="empty-queue">
-                <div class="empty-glyph">&#9201;</div>
+                <div class="empty-glyph" data-g="clock"></div>
                 <p>Queue is empty</p>
                 <span>Add blocks to build your session</span>
               </div>
@@ -190,7 +201,7 @@
           <div class="routine-timer-wrap">
             <div class="routine-section-label">Now playing</div>
             <div class="timer-card" id="timer-card">
-              <div class="timer-block-name" id="timer-block-name">—</div>
+              <div class="timer-block-name" id="timer-block-name">--</div>
               <div class="timer-display" id="timer-display">00:00</div>
               <div class="timer-progress-wrap">
                 <div class="timer-progress-bar" id="timer-progress-bar"></div>
@@ -251,21 +262,21 @@
           <div class="sens-calc-results">
             <div class="sens-calc-result">
               <span class="sens-calc-result-label">eDPI</span>
-              <span class="sens-calc-result-val" id="calc-edpi">—</span>
+              <span class="sens-calc-result-val" id="calc-edpi">--</span>
             </div>
             <div class="sens-calc-result">
               <span class="sens-calc-result-label">cm/360&deg; <span class="optional">CS2 / Source, m_yaw 0.022</span></span>
-              <span class="sens-calc-result-val" id="calc-cm360">—</span>
+              <span class="sens-calc-result-val" id="calc-cm360">--</span>
             </div>
           </div>
           <div class="sens-calc-apply">
-            <select id="calc-apply-type" class="mono"><option value="">apply cm/360 to tracked type…</option></select>
+            <select id="calc-apply-type" class="mono"><option value="">Apply cm/360 to a tracked type</option></select>
             <button class="btn-ghost btn-sm" id="calc-apply-btn">Apply</button>
           </div>
         </div>
 
         <div class="sens-grid" id="sens-grid">
-          <div class="empty-state"><div class="empty-glyph">⊕</div><p>Loading…</p></div>
+          <div class="empty-state"><div class="empty-glyph" data-g="sens"></div><p>Loading</p></div>
         </div>
       </section>
 
@@ -308,7 +319,7 @@
         </div>
         <div class="form-card">
           <div class="info-banner">
-            Connect your Supabase project. Credentials are stored in your browser only — never sent anywhere else.
+            Connect your Supabase project. Your URL and key stay in this browser and are only used to talk to your own project.
           </div>
           <details class="guide">
             <summary>Supabase setup guide</summary>
@@ -316,7 +327,7 @@
               <ol>
                 <li>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> and create a free account</li>
                 <li>Create a new project, pick a name and region</li>
-                <li>Go to <strong>Project Settings → API</strong> and copy your Project URL and your publishable key (<code>sb_publishable_…</code>; older projects may need to click Create new API keys first)</li>
+                <li>Go to <strong>Project Settings, then API</strong> and copy your Project URL and your publishable key (<code>sb_publishable_…</code>; older projects may need to click Create new API keys first)</li>
                 <li>Open <strong>SQL Editor</strong> and run the table setup queries</li>
                 <li>Paste your URL and key below and hit Save</li>
               </ol>
@@ -369,9 +380,8 @@ create table if not exists sens (
   scenario_type text not null unique,
   cm360 numeric,
   updated_at timestamptz default now()
-);
-
-              <p style="margin-top:2px">Already have these tables from an older version? Run this too — it's safe to run more than once and won't touch existing data:</p>
+);</code></pre>
+              <p style="margin-top:2px">Already have these tables from an older version? Run this block too. It is safe to run more than once and does not touch existing data:</p>
               <pre><code>alter table folders add column if not exists position integer;
 alter table folders add column if not exists color text;
 alter table folders add column if not exists parent_id uuid references folders(id) on delete set null;
@@ -396,7 +406,7 @@ create table if not exists resources (
   position numeric,
   created_at timestamptz default now()
 );</code></pre>
-              <p style="margin-top:2px">Folders inside folders now work for <strong>playlists and scenarios</strong>. If you already have the tables, the <code>alter table</code> block above is all you need — run it once (safe to repeat). If you never created <code>scenario_folders</code>, run its <code>create table if not exists</code> block above first.</p>
+              <p style="margin-top:2px">Folders inside folders work for <strong>playlists and scenarios</strong>. If you already have the tables, the <code>alter table</code> block above is all you need: run it once (it is safe to repeat). If you never created <code>scenario_folders</code>, run its <code>create table if not exists</code> block first.</p>
             </div>
           </details>
           <div class="field">
@@ -405,7 +415,7 @@ create table if not exists resources (
           </div>
           <div class="field">
             <label for="sb-key">Publishable key</label>
-            <input type="text" id="sb-key" placeholder="sb_publishable_…" class="mono" />
+            <input type="text" id="sb-key" placeholder="sb_publishable_xxxxxxxx" class="mono" />
           </div>
           <div class="form-footer">
             <button class="btn-primary large" id="btn-save-settings">Save & Connect</button>
@@ -430,7 +440,7 @@ create table if not exists resources (
     <div class="modal">
       <div class="modal-hdr">
         <span id="modal-title">New folder</span>
-        <button class="modal-x" id="modal-close">✕</button>
+        <button class="modal-x" id="modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="field">
         <label for="folder-name-input">Folder name</label>
@@ -447,36 +457,36 @@ create table if not exists resources (
     </div>
   </div>
 
-  <!-- add playlist modal (was its own nav tab — now lives here to save space) -->
+  <!-- add playlist modal -->
   <div id="upload-modal-overlay" class="modal-backdrop hidden">
     <div class="modal modal-wide">
       <div class="modal-hdr">
         <span>Add playlist</span>
-        <button class="modal-x" id="upload-modal-close">✕</button>
+        <button class="modal-x" id="upload-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="field">
         <label for="pl-name">Name</label>
-        <input type="text" id="pl-name" placeholder="e.g. Voltaic Entry — Clicking" autocomplete="off" />
+        <input type="text" id="pl-name" placeholder="e.g. Voltaic Entry Clicking" autocomplete="off" />
       </div>
       <div class="field-row">
         <div class="field">
           <label for="pl-folder">Folder</label>
           <div class="select-wrap">
-            <select id="pl-folder"><option value="">— no folder —</option></select>
+            <select id="pl-folder"><option value="">No folder</option></select>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
         </div>
         <div class="field">
           <label for="pl-game">Game tag <span class="optional">optional</span></label>
-          <input type="text" id="pl-game" placeholder="CS2, Valorant…" />
+          <input type="text" id="pl-game" placeholder="CS2, Valorant" />
         </div>
       </div>
       <div class="field">
-        <label for="pl-share">Share code <span class="optional">for open in KovaaK's</span></label>
+        <label for="pl-share">Share code <span class="optional">needed to open in KovaaK's</span></label>
         <input type="text" id="pl-share" placeholder="KovaaKsXxxxxXxxxXxxx" class="mono" />
       </div>
       <div class="field">
-        <label>Playlist file <span class="optional">optional — only if you want to store a .json</span></label>
+        <label>Playlist file <span class="optional">optional, only if you want to store a .json</span></label>
         <div class="file-drop file-drop-sm" id="file-drop">
           <input type="file" id="pl-file" accept=".json" />
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
@@ -485,7 +495,7 @@ create table if not exists resources (
       </div>
       <div class="field">
         <label for="pl-notes">Notes <span class="optional">optional</span></label>
-        <textarea id="pl-notes" rows="3" placeholder="difficulty, source, what it trains…"></textarea>
+        <textarea id="pl-notes" rows="3" placeholder="Difficulty, source, what it trains"></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn-ghost" id="upload-modal-cancel">Cancel</button>
@@ -500,7 +510,7 @@ create table if not exists resources (
     <div class="modal modal-wide">
       <div class="modal-hdr">
         <span>Edit playlist</span>
-        <button class="modal-x" id="edit-modal-close">✕</button>
+        <button class="modal-x" id="edit-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="field">
         <label for="edit-pl-name">Name</label>
@@ -516,7 +526,7 @@ create table if not exists resources (
         </div>
         <div class="field">
           <label for="edit-pl-game">Game tag</label>
-          <input type="text" id="edit-pl-game" placeholder="CS2, Valorant…" />
+          <input type="text" id="edit-pl-game" placeholder="CS2, Valorant" />
         </div>
       </div>
       <div class="field">
@@ -546,13 +556,13 @@ create table if not exists resources (
     <div class="modal modal-wide">
       <div class="modal-hdr">
         <span>Add Scenarios</span>
-        <button class="modal-x" id="scenario-modal-close">✕</button>
+        <button class="modal-x" id="scenario-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p class="modal-hint">Paste one scenario per line in the format: <code>Name | ShareCode | GameTag</code><br/>Game tag is optional. Share code is optional but needed to launch.</p>
       <div class="field">
         <label for="scenario-bulk-folder">Folder <span class="optional">applies to all pasted scenarios</span></label>
         <div class="select-wrap">
-          <select id="scenario-bulk-folder"><option value="">— no folder —</option></select>
+          <select id="scenario-bulk-folder"><option value="">No folder</option></select>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
@@ -572,7 +582,7 @@ create table if not exists resources (
     <div class="modal">
       <div class="modal-hdr">
         <span>Edit scenario</span>
-        <button class="modal-x" id="edit-scenario-modal-close">✕</button>
+        <button class="modal-x" id="edit-scenario-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="field">
         <label for="edit-sc-name">Name</label>
@@ -584,7 +594,7 @@ create table if not exists resources (
       </div>
       <div class="field">
         <label for="edit-sc-game">Game tag</label>
-        <input type="text" id="edit-sc-game" placeholder="CS2, Valorant…" />
+        <input type="text" id="edit-sc-game" placeholder="CS2, Valorant" />
       </div>
       <div class="field">
         <label for="edit-sc-folder">Folder</label>
@@ -610,7 +620,7 @@ create table if not exists resources (
     <div class="modal">
       <div class="modal-hdr">
         <span id="block-modal-title">Add block</span>
-        <button class="modal-x" id="block-modal-close">&#x2715;</button>
+        <button class="modal-x" id="block-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="field">
         <label for="block-name">Name</label>
@@ -638,7 +648,7 @@ create table if not exists resources (
         </div>
       </div>
       <div class="field">
-        <label for="block-share">Share code <span class="optional">optional — to launch in KovaaK's</span></label>
+        <label for="block-share">Share code <span class="optional">optional, needed to launch in KovaaK's</span></label>
         <input type="text" id="block-share" class="mono" placeholder="KovaaKsXxxxxXxxxXxxx" autocomplete="off" />
       </div>
       <div class="modal-actions">
@@ -653,7 +663,7 @@ create table if not exists resources (
     <div class="modal">
       <div class="modal-hdr">
         <span>Load routine</span>
-        <button class="modal-x" id="load-routine-modal-close">&#x2715;</button>
+        <button class="modal-x" id="load-routine-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="saved-routines-list"></div>
       <div class="modal-actions">
@@ -668,7 +678,7 @@ create table if not exists resources (
     <div class="modal">
       <div class="modal-hdr">
         <span>Add scenario type</span>
-        <button class="modal-x" id="sens-type-modal-close">&#x2715;</button>
+        <button class="modal-x" id="sens-type-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="field">
         <label for="sens-type-input">Type name</label>
@@ -683,7 +693,7 @@ create table if not exists resources (
 
   <div id="res-modal" class="modal-backdrop hidden">
     <div class="modal">
-      <div class="modal-hdr"><span id="res-modal-title">Add resource</span><button class="modal-x" id="res-modal-close">✕</button></div>
+      <div class="modal-hdr"><span id="res-modal-title">Add resource</span><button class="modal-x" id="res-modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
       <div class="field"><label for="res-section">Section</label><input type="text" id="res-section" list="res-sections" placeholder="e.g. Routines (General)" autocomplete="off" /><datalist id="res-sections"></datalist></div>
       <div class="field"><label for="res-title">Title</label><input type="text" id="res-title" placeholder="e.g. Voltaic Benchmarks" /></div>
       <div class="field"><label for="res-url">Link</label><input type="text" id="res-url" placeholder="https://…" /></div>
@@ -693,6 +703,8 @@ create table if not exists resources (
       <div class="modal-actions"><button class="btn-ghost" id="res-cancel">Cancel</button><button class="btn-primary" id="res-save">Save</button></div>
     </div>
   </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.js" integrity="sha384-yifgV8iFWyp5cgu+V1G1rtlEHpEErPlL5fTrkUELIsWq0CIVDON2WP/NlXVJT3vO" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
