@@ -26,7 +26,7 @@
   document.querySelectorAll(".view.panel").forEach(p => {
     document.body.appendChild(p) // top level, so the backdrop (also on body) can never sit on top of it
     const bar = p.querySelector(".topbar"), x = document.createElement("button")
-    x.type = "button"; x.className = "panel-close"; x.setAttribute("aria-label", "Close"); x.dataset.closePanel = ""; x.textContent = "✕"
+    x.type = "button"; x.className = "panel-close"; x.setAttribute("aria-label", "Close"); x.dataset.closePanel = ""; x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
     if (bar) bar.appendChild(x); else p.prepend(x)
   })
   document.addEventListener("click", e => {
@@ -71,10 +71,10 @@
     UI.setStatus("connecting"); UI.setFeedback("settings-feedback", "")
     try {
       DB.init(url, key)
-      if (!await DB.ping()) throw new Error("couldn't reach the database — check your URL and key")
+      if (!await DB.ping()) throw new Error("couldn't reach the database. Check your URL and key")
       localStorage.setItem("sb-url", url); localStorage.setItem("sb-key", key)
       UI.setStatus("connected")
-      if (!silent) UI.setFeedback("settings-feedback", "connected ✓")
+      if (!silent) UI.setFeedback("settings-feedback", "connected")
       await refresh(); initSens(); Resources.init(true)
       if (!silent) showView("playlists")
     } catch (err) { UI.setStatus("disconnected"); UI.setFeedback("settings-feedback", err.message, true); if (silent) showView("settings") }
@@ -140,7 +140,7 @@
       if (parentId) sessionStorage.setItem("fo-" + parentId, "1")
       render()
       try { if (changed) await DB.setFolderParent(id, parentId); await DB.reorderFolders(ids) }
-      catch (err) { UI.toast("couldn't save — run the SQL migration in Settings (parent_id / position). " + err.message, 4500); await refresh() }
+      catch (err) { UI.toast("couldn't save. Run the SQL migration in Settings (parent_id / position). " + err.message, 4500); await refresh() }
     },
     onDropItem: async (id, targetFolderId, ids) => {
       const folderId = targetFolderId === "none" ? null : targetFolderId
@@ -151,7 +151,7 @@
       sessionStorage.setItem("fo-" + (folderId || "none"), "1")
       render()
       try { if (moved) await DB.movePlaylistToFolder(id, folderId); await DB.reorderPlaylists(ids) }
-      catch (err) { UI.toast("couldn't save — run the SQL migration in Settings. " + err.message); await refresh() }
+      catch (err) { UI.toast("couldn't save. Run the SQL migration in Settings. " + err.message); await refresh() }
     },
   })
 
@@ -161,7 +161,7 @@
       const pl = playlists.find(p => p.id === pinBtn.dataset.pinPl); if (!pl) return
       pl.pinned = !pl.pinned; render()
       try { await DB.togglePlaylistPin(pl.id, pl.pinned) }
-      catch (err) { pl.pinned = !pl.pinned; render(); UI.toast("couldn't favorite — run the SQL migration in Settings (pinned column). " + err.message) }
+      catch (err) { pl.pinned = !pl.pinned; render(); UI.toast("couldn't favorite. Run the SQL migration in Settings (pinned column). " + err.message) }
       return
     }
     const subBtn = e.target.closest("[data-folder-sub]")
@@ -169,7 +169,7 @@
       const pid = subBtn.dataset.folderSub, pf = folders.find(x => x.id === pid)
       UI.openFolderModal(async name => {
         try { await DB.createFolder(name, null, pid); sessionStorage.setItem("fo-" + pid, "1"); await refresh(); UI.toast(`"${name}" created inside "${pf ? pf.name : "folder"}"`) }
-        catch (err) { UI.toast("couldn't create subfolder — run the parent_id SQL in Settings. " + err.message, 4500) }
+        catch (err) { UI.toast("couldn't create subfolder. Run the parent_id SQL in Settings. " + err.message, 4500) }
       }, null, { title: "New subfolder" })
       return
     }
@@ -258,9 +258,9 @@
     UI.setFeedback("upload-feedback", "uploading…")
     document.getElementById("btn-upload").disabled = true
     try {
-      let parsed = null; if (file) { try { parsed = JSON.parse(await file.text()) } catch { throw new Error("that file isn't valid JSON — remove it or pick another") } }
+      let parsed = null; if (file) { try { parsed = JSON.parse(await file.text()) } catch { throw new Error("that file isn't valid JSON. Remove it or pick another") } }
       await DB.uploadPlaylist({ name, folderId: document.getElementById("pl-folder").value, gameTag: document.getElementById("pl-game").value.trim(), notes: document.getElementById("pl-notes").value.trim(), shareCode: document.getElementById("pl-share").value.trim(), fileData: parsed })
-      UI.setFeedback("upload-feedback", `"${name}" uploaded ✓`)
+      UI.setFeedback("upload-feedback", `"${name}" uploaded`)
       ;["pl-name","pl-game","pl-notes","pl-share"].forEach(id => document.getElementById(id).value = "")
       document.getElementById("pl-folder").value = ""; fileInput.value = ""; fileLabel.textContent = "Drop .json or click to browse"
       await refresh(); closeUploadModal(); UI.toast(`"${name}" added`)
@@ -281,7 +281,7 @@
     UI.openFolderModal(async (name, parentId) => {
       if (!DB.ready()) { UI.toast("not connected"); return }
       try { await DB.createScenarioFolder(name, null, parentId); if (parentId) sessionStorage.setItem("sfo-" + parentId, "1"); await refresh(); UI.toast(`"${name}" created`) }
-      catch (err) { UI.toast("couldn't create folder — run the scenario folders SQL in Settings. " + err.message, 4500) }
+      catch (err) { UI.toast("couldn't create folder. Run the scenario folders SQL in Settings. " + err.message, 4500) }
     }, null, { parents: UI.folderOptions(scenarioFolders), parentId: "" })
   })
 
@@ -291,7 +291,7 @@
       try {
         await Promise.all(items.map(s => DB.insertScenario(s)))
         await refresh(); UI.toast(`added ${items.length} scenario${items.length !== 1 ? "s" : ""}`)
-      } catch (err) { UI.toast("couldn't add — if this is a fresh feature, run the SQL migration in Settings. " + err.message) }
+      } catch (err) { UI.toast("couldn't add. If this is a fresh feature, run the SQL migration in Settings. " + err.message) }
     })
   })
 
@@ -305,7 +305,7 @@
       if (parentId) sessionStorage.setItem("sfo-" + parentId, "1")
       render()
       try { if (changed) await DB.setScenarioFolderParent(id, parentId); await DB.reorderScenarioFolders(ids) }
-      catch (err) { UI.toast("couldn't save — run the scenario folders SQL in Settings (parent_id). " + err.message, 4500); await refresh() }
+      catch (err) { UI.toast("couldn't save. Run the scenario folders SQL in Settings (parent_id). " + err.message, 4500); await refresh() }
     },
     onDropItem: async (id, targetFolderId, ids) => {
       const folderId = targetFolderId === "none" ? null : targetFolderId
@@ -316,7 +316,7 @@
       sessionStorage.setItem("sfo-" + (folderId || "none"), "1")
       render()
       try { if (moved) await DB.moveScenarioToFolder(id, folderId); await DB.reorderScenarios(ids) }
-      catch (err) { UI.toast("couldn't save — run the SQL migration in Settings. " + err.message); await refresh() }
+      catch (err) { UI.toast("couldn't save. Run the SQL migration in Settings. " + err.message); await refresh() }
     },
   })
 
@@ -326,7 +326,7 @@
       const sc = scenarios.find(s => s.id === pinBtn.dataset.pinSc); if (!sc) return
       sc.pinned = !sc.pinned; render()
       try { await DB.toggleScenarioPin(sc.id, sc.pinned) }
-      catch (err) { sc.pinned = !sc.pinned; render(); UI.toast("couldn't favorite — run the SQL migration in Settings (pinned column). " + err.message) }
+      catch (err) { sc.pinned = !sc.pinned; render(); UI.toast("couldn't favorite. Run the SQL migration in Settings (pinned column). " + err.message) }
       return
     }
     const subBtn = e.target.closest("[data-scenario-folder-sub]")
@@ -334,7 +334,7 @@
       const pid = subBtn.dataset.scenarioFolderSub, pf = scenarioFolders.find(x => x.id === pid)
       UI.openFolderModal(async name => {
         try { await DB.createScenarioFolder(name, null, pid); sessionStorage.setItem("sfo-" + pid, "1"); await refresh(); UI.toast(`"${name}" created inside "${pf ? pf.name : "folder"}"`) }
-        catch (err) { UI.toast("couldn't create subfolder — run the scenario folders SQL in Settings. " + err.message, 4500) }
+        catch (err) { UI.toast("couldn't create subfolder. Run the scenario folders SQL in Settings. " + err.message, 4500) }
       }, null, { title: "New subfolder" })
       return
     }
@@ -392,7 +392,7 @@
     const prev = item.color || null
     item.color = color || null; render()
     try { await entry[1](id, color) }
-    catch (err) { item.color = prev; render(); UI.toast("couldn't save color — run the color SQL in Settings. " + err.message, 4500) }
+    catch (err) { item.color = prev; render(); UI.toast("couldn't save color. Run the color SQL in Settings. " + err.message, 4500) }
   })
 
   // ── export / import ──
@@ -437,7 +437,7 @@
       const blob = await zip.generateAsync({ type: "blob" })
       const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `kovaaks-library-${new Date().toISOString().slice(0,10)}.zip` })
       a.click(); URL.revokeObjectURL(a.href)
-      UI.setFeedback("export-feedback", `exported ${allPlaylists.length} playlists, ${allScenarios.length} scenarios ✓`)
+      UI.setFeedback("export-feedback", `exported ${allPlaylists.length} playlists, ${allScenarios.length} scenarios`)
     } catch (err) { UI.setFeedback("export-feedback", err.message, true) }
   })
 
@@ -449,7 +449,7 @@
     try {
       const zip = await JSZip.loadAsync(file)
       const manifestFile = zip.file("manifest.json")
-      if (!manifestFile) throw new Error("no manifest.json found — is this a valid export?")
+      if (!manifestFile) throw new Error("no manifest.json found. Is this a valid export?")
       const manifest = JSON.parse(await manifestFile.async("string"))
 
       // folders first (so ids can be mapped), then nesting, in the order they were exported
@@ -474,7 +474,7 @@
       }
 
       await refresh()
-      UI.setFeedback("import-feedback", `imported ${count} items ✓`)
+      UI.setFeedback("import-feedback", `imported ${count} items`)
     } catch (err) { UI.setFeedback("import-feedback", err.message, true) }
     finally { importBtn.disabled = false }
   })
