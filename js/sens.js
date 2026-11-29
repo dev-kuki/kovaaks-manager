@@ -30,7 +30,7 @@ function runSensCalc() {
   const cm360El = document.getElementById("calc-cm360")
 
   if (!dpi || !sens || dpi <= 0 || sens <= 0) {
-    edpiEl.textContent = "—"; cm360El.textContent = "—"
+    edpiEl.textContent = "--"; cm360El.textContent = "--"
     return
   }
   const edpi = dpi * sens
@@ -53,7 +53,7 @@ function initSensCalc() {
     const type = document.getElementById("calc-apply-type").value
     const cm360 = document.getElementById("calc-cm360").textContent
     if (!type) { UI.toast("pick a tracked type first"); return }
-    if (cm360 === "—") { UI.toast("enter DPI and sensitivity first"); return }
+    if (cm360 === "--") { UI.toast("enter DPI and sensitivity first"); return }
     try {
       await DB.upsertSens(type, parseFloat(cm360))
       UI.toast(`applied ${cm360} cm/360 to "${type}"`)
@@ -68,7 +68,7 @@ function renderSens(rows) {
   const grid = document.getElementById("sens-grid")
   grid.innerHTML = ""
   if (!rows.length) {
-    grid.innerHTML = `<div class="empty-state"><div class="empty-glyph">⊕</div><p>No types yet</p><span>Add a scenario type to track your sensitivity</span></div>`
+    grid.innerHTML = `<div class="empty-state"><div class="empty-glyph" data-g="sens"></div><p>No types yet</p><span>Add a scenario type to track your sensitivity</span></div>`
     return
   }
   rows.forEach(row => grid.appendChild(makeSensCard(row)))
@@ -80,7 +80,7 @@ function makeSensCard(row) {
   card.innerHTML = `
     <div class="sens-type-label">${esc(row.scenario_type)}</div>
     <div class="sens-input-wrap">
-      <input class="sens-input" type="number" step="0.1" min="0" placeholder="—" value="${row.cm360 != null ? row.cm360 : ""}" data-id="${row.id}" data-type="${esc(row.scenario_type)}" />
+      <input class="sens-input" type="number" step="0.1" min="0" placeholder="--" value="${row.cm360 != null ? row.cm360 : ""}" data-id="${row.id}" data-type="${esc(row.scenario_type)}" />
     </div>
     <div class="sens-card-footer">
       <span class="sens-unit">cm / 360°</span>
@@ -101,7 +101,7 @@ function makeSensCard(row) {
     if (isNaN(val) || val <= 0) { UI.toast("enter a valid cm/360"); return }
     try {
       await DB.upsertSens(row.scenario_type, val)
-      saveBtn.textContent = "saved ✓"; saveBtn.classList.add("saved")
+      saveBtn.textContent = "saved"; saveBtn.classList.add("saved")
       setTimeout(() => { saveBtn.textContent = "save"; saveBtn.classList.remove("saved") }, 2000)
     } catch (err) { UI.toast("error: " + err.message) }
   })
