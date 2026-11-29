@@ -65,7 +65,7 @@ const Routine = (() => {
     persistDraft()
 
     if (!queue.length) {
-      container.innerHTML = `<div class="empty-state" id="empty-queue"><div class="empty-glyph">⏱</div><p>Queue is empty</p><span>Add blocks to build your session</span></div>`
+      container.innerHTML = `<div class="empty-state" id="empty-queue"><div class="empty-glyph" data-g="clock"></div><p>Queue is empty</p><span>Add blocks to build your session</span></div>`
       totalEl.style.display = "none"
       return
     }
@@ -108,7 +108,7 @@ const Routine = (() => {
     if (currentIdx < 0 || currentIdx >= queue.length) {
       display.textContent = "00:00"
       display.className = "timer-display"
-      nameEl.textContent = "—"
+      nameEl.textContent = "--"
       progress.style.width = "0%"
       nextEl.textContent = ""
       return
@@ -479,7 +479,7 @@ const Routine = (() => {
         const mins = Math.floor(total / 60)
         row.innerHTML = `
           <span class="saved-routine-name">${esc(r.name)}</span>
-          <span class="saved-routine-meta">${r.blocks.length} blocks · ${mins}m</span>
+          <span class="saved-routine-meta">${r.blocks.length} blocks / ${mins}m</span>
           <button class="btn-primary btn-sm" data-load="${esc(r.name)}">Load</button>
           <button class="btn-icon" data-del-routine="${esc(r.name)}" title="Delete">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
