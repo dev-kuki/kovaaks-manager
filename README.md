@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35566388/README.md)
 # kovaaks-manager
 
 Self-hosted KovaaK's / Aimbeast playlist manager backed by Supabase. Organize playlists and scenarios into folders, pin favorites, build timed routines, and track sensitivity.
@@ -17,7 +18,7 @@ Self-hosted KovaaK's / Aimbeast playlist manager backed by Supabase. Organize pl
 - Rename folders inline
 - Scenario library with folders (just like playlists), bulk add with an optional folder, drag-to-reorder cards
 - "Add playlist" lives as a button/modal inside the Playlists tab instead of its own nav tab
-- Appearance settings: accent color presets + a panel-transparency slider, saved locally in your browser
+- Appearance settings (Settings > Appearance, saved in your browser): liquid glass controls (blur, refraction, color boost, opacity, edge light, corner radius), four surfaces (Liquid glass, Frosted, Matte, Pixel), 9 font packs plus separate pickers for headings / interface / numbers across ~45 Google fonts, accent presets and custom colors, saved themes and share codes, wallpaper image, animated backgrounds, side rail or top bar layout
 - Routine builder with a countdown timer and sound cues
 - Sensitivity tracker + eDPI / cm-per-360 calculator
 - Export/import your whole library (playlists, scenarios, Aimbeast, all folders and nesting) as a `.zip`
@@ -26,4 +27,8 @@ Everything lives in your own Supabase project — this is a static site with no 
 
 ## Minecraft font
 
-Settings → Appearance → Font → **Minecraft**. For the real look, download [Monocraft](https://github.com/IdreesInc/Monocraft/releases) (free, open license), put `Monocraft.ttf` in a `fonts/` folder next to `index.html`, and push it to GitHub. Without the file it falls back to the Google font Press Start 2P.
+Settings > Appearance > Type > **Pixel** pack. For the real look, download [Monocraft](https://github.com/IdreesInc/Monocraft/releases) (free, open license), put `Monocraft.ttf` in a `fonts/` folder next to `index.html`, and push it to GitHub. Without the file it falls back to the Google font Press Start 2P.
+
+## Custom domain
+
+On GitHub Pages: Settings > Pages > Custom domain, then add a `CNAME` DNS record at your registrar pointing to `<your-user>.github.io`.
