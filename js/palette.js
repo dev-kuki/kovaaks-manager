@@ -1,12 +1,12 @@
 // Command palette (Ctrl/Cmd+K): jump anywhere, run actions, launch a playlist. "/" focuses search.
 (() => {
   const wrap = document.createElement("div"); wrap.id = "palette"; wrap.className = "hidden"
-  wrap.innerHTML = `<div class="pal-box" role="dialog" aria-label="Command palette"><input type="text" id="pal-input" placeholder="Search playlists or type a command…" autocomplete="off" spellcheck="false"><div class="pal-list" id="pal-list"></div><div class="pal-foot"><span>↑↓ move</span><span>↵ run</span><span>esc close</span></div></div>`
+  wrap.innerHTML = `<div class="pal-box" role="dialog" aria-label="Command palette"><input type="text" id="pal-input" placeholder="Search playlists or type a command" autocomplete="off" spellcheck="false"><div class="pal-list" id="pal-list"></div><div class="pal-foot"><span>↑↓ move</span><span>↵ run</span><span>esc close</span></div></div>`
   document.body.appendChild(wrap)
   const input = wrap.querySelector("#pal-input"), list = wrap.querySelector("#pal-list")
   const click = sel => () => document.querySelector(sel)?.click()
   const nav = v => click(`.nav-btn[data-view="${v}"]`)
-  const BG = ["blocks", "stars", "embers", "snow", "rain", "pulse", "aurora", "grid", "off"]
+  const BG = ["targets", "reticles", "blocks", "stars", "embers", "snow", "rain", "pulse", "aurora", "grid", "off"]
   const folders = open => () => document.querySelectorAll(".view.active .folder-item[data-folder-id]").forEach(f => {
     f.classList.toggle("open", open); const id = f.dataset.folderId; if (id) sessionStorage.setItem("fo-" + id, open ? "1" : "0")
   })
@@ -18,6 +18,9 @@
     ["Theme: Dark", () => Theme.set({ mode: "dark" })], ["Theme: Light", () => Theme.set({ mode: "light" })], ["Theme: Auto", () => Theme.set({ mode: "auto" })],
     ["Next background effect", () => { const i = BG.indexOf(Theme.load().bg); Theme.set({ bg: BG[(i + 1) % BG.length] }) }],
     ["Copy theme code", () => navigator.clipboard.writeText(Theme.exportCode()).then(() => UI.toast("theme code copied"))],
+    ["Surface: Liquid glass", () => Theme.set({ surface: "liquid" })], ["Surface: Frosted", () => Theme.set({ surface: "frost" })], ["Surface: Matte", () => Theme.set({ surface: "matte" })], ["Surface: Pixel", () => Theme.set({ surface: "pixel" })],
+    ["Next font pack", () => { const st = Theme.load(), i = Fonts.PACKS.findIndex(p => p.head === st.headFont && p.body === st.bodyFont && p.mono === st.monoFont), p = Fonts.PACKS[(i + 1) % Fonts.PACKS.length]; Theme.set({ pack: p.id, headFont: p.head, bodyFont: p.body, monoFont: p.mono }); UI.toast("Fonts: " + p.name) }],
+    ["Navigation: Side rail", () => Theme.set({ nav: "rail" })], ["Navigation: Top bar", () => Theme.set({ nav: "top" })],
     ["Reset appearance", () => Theme.reset()],
   ].map(([label, run]) => ({ label, run, kind: "command" }))
   const score = (q, s) => { s = s.toLowerCase(); if (!q) return 1; const i = s.indexOf(q); if (i >= 0) return 100 - i; let p = 0; for (const c of q) { p = s.indexOf(c, p) + 1; if (!p) return 0 } return 10 }
