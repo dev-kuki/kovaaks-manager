@@ -64,7 +64,7 @@ const UI = (() => {
 
   function populateFolderSelect(folders, selId = "pl-folder", selectedId = "") {
     const sel = document.getElementById(selId); if (!sel) return
-    sel.innerHTML = '<option value="">— no folder —</option>'
+    sel.innerHTML = '<option value="">No folder</option>'
     folderOptions(folders).forEach(f => {
       const o = document.createElement("option"); o.value = f.id; o.textContent = f.label
       if (f.id === selectedId) o.selected = true; sel.appendChild(o)
@@ -94,18 +94,18 @@ const UI = (() => {
     container.innerHTML = ""
 
     if (!playlists.length && !folders.length) {
-      container.innerHTML = `<div class="empty-state"><div class="empty-glyph">⬡</div><p>No playlists yet</p><span>Hit “Add playlist” — the .json file is optional, a share code is enough</span></div>`
+      container.innerHTML = `<div class="empty-state"><div class="empty-glyph" data-g="list"></div><p>No playlists yet</p><span>Hit Add playlist. The .json file is optional; a share code is enough</span></div>`
       return
     }
     const list = document.createElement("div"); list.className = "folders-list"
     const favs = visible.filter(p => p.pinned).sort(byOrder)
-    if (favs.length) list.appendChild(makeFolderEl({ id: "fav", name: "★ Favorites" }, favs, "fav"))
+    if (favs.length) list.appendChild(makeFolderEl({ id: "fav", name: "Favorites" }, favs, "fav"))
     const { kidsOf } = buildTree(folders)
     const total = f => (byFolder[f.id] || []).length + (kidsOf[f.id] || []).reduce((n, k) => n + total(k), 0)
     const ctx = { kidsOf, byFolder, total, query }
     ;(kidsOf.root || []).forEach(f => { if (query && !total(f)) return; list.appendChild(makeFolderEl(f, byFolder[f.id] || [], "", ctx)) })
     if (unassigned.length || (!query && folders.length)) list.appendChild(makeFolderEl({ id: "none", name: "Unsorted" }, unassigned, "ghost"))
-    if (!list.children.length) { container.innerHTML = `<div class="empty-state"><div class="empty-glyph">◻</div><p>No results for "${esc(query)}"</p></div>`; return }
+    if (!list.children.length) { container.innerHTML = `<div class="empty-state"><div class="empty-glyph" data-g="none"></div><p>No results for "${esc(query)}"</p></div>`; return }
     container.appendChild(list)
   }
 
@@ -201,18 +201,18 @@ const UI = (() => {
     container.innerHTML = ""
 
     if (!scenarios.length && !folders.length) {
-      container.innerHTML = `<div class="empty-state"><div class="empty-glyph">◎</div><p>No scenarios yet</p><span>Add scenarios with their share codes to launch them directly</span></div>`
+      container.innerHTML = `<div class="empty-state"><div class="empty-glyph" data-g="target"></div><p>No scenarios yet</p><span>Add scenarios with their share codes to launch them directly</span></div>`
       return
     }
     const list = document.createElement("div"); list.className = "folders-list"
     const favs = visible.filter(s => s.pinned).sort(byOrder)
-    if (favs.length) list.appendChild(makeScenarioFolderEl({ id: "fav", name: "★ Favorites" }, favs, "fav"))
+    if (favs.length) list.appendChild(makeScenarioFolderEl({ id: "fav", name: "Favorites" }, favs, "fav"))
     const { kidsOf } = buildTree(folders)
     const total = f => (byFolder[f.id] || []).length + (kidsOf[f.id] || []).reduce((n, k) => n + total(k), 0)
     const ctx = { kidsOf, byFolder, total, query }
     ;(kidsOf.root || []).forEach(f => { if (query && !total(f)) return; list.appendChild(makeScenarioFolderEl(f, byFolder[f.id] || [], "", ctx)) })
     if (unassigned.length || (!query && folders.length)) list.appendChild(makeScenarioFolderEl({ id: "none", name: "Unsorted" }, unassigned, "ghost"))
-    if (!list.children.length) { container.innerHTML = `<div class="empty-state"><div class="empty-glyph">◻</div><p>No results for "${esc(query)}"</p></div>`; return }
+    if (!list.children.length) { container.innerHTML = `<div class="empty-state"><div class="empty-glyph" data-g="none"></div><p>No results for "${esc(query)}"</p></div>`; return }
     container.appendChild(list)
   }
 
@@ -267,7 +267,7 @@ const UI = (() => {
     container.innerHTML = ""
 
     if (!filtered.length) {
-      container.innerHTML = `<div class="empty-state"><div class="empty-glyph">◎</div><p>${query ? `No results for "${esc(query)}"` : "No scenarios yet"}</p><span>Add scenarios with their share codes to launch them directly</span></div>`
+      container.innerHTML = `<div class="empty-state"><div class="empty-glyph" data-g="target"></div><p>${query ? `No results for "${esc(query)}"` : "No scenarios yet"}</p><span>Add scenarios with their share codes to launch them directly</span></div>`
       return
     }
 
@@ -481,7 +481,7 @@ const UI = (() => {
     const pf = document.getElementById("folder-parent-field"), ps = document.getElementById("folder-parent-select")
     if (opts.parents && pf && ps) {
       pf.style.display = ""
-      ps.innerHTML = '<option value="">— top level —</option>' + opts.parents.map(o => `<option value="${esc(o.id)}">${"— ".repeat(o.depth)}${esc(o.name)}</option>`).join("")
+      ps.innerHTML = '<option value="">Top level</option>' + opts.parents.map(o => `<option value="${esc(o.id)}">${"- ".repeat(o.depth)}${esc(o.name)}</option>`).join("")
       ps.value = opts.parentId || ""
     } else if (pf) pf.style.display = "none"
     overlay.classList.remove("hidden"); input.value = existing ? existing.name : ""; input.focus(); input.select()
